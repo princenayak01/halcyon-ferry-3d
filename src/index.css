@@ -1,0 +1,1790 @@
+:root {
+  --paper: #f7f1e3;
+  --paper-alt: #efe6d4;
+  --ink: #1d3549;
+  --ink-muted: #556673;
+  --terracotta: #d95d39;
+  --teal: #2b7a78;
+  --accent: #c9ec2b;
+  --accent-ink: #172716;
+  --shadow-card: 0 18px 48px rgba(15, 29, 42, 0.24);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #1a4756;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.canvas-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ==================== WATERLINE CURTAIN LOADER ==================== */
+.waterline-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  pointer-events: all;
+}
+
+.loader-half {
+  flex: 1;
+  background: var(--paper);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.loader-top {
+  align-items: flex-end;
+  padding-bottom: 10px;
+}
+
+.loader-bottom {
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.waterline-loader.parting {
+  pointer-events: none;
+}
+
+.waterline-loader.parting .loader-top {
+  transform: translateY(-102%);
+}
+
+.waterline-loader.parting .loader-bottom {
+  transform: translateY(102%);
+}
+
+.waterline-loader.parting .loader-line-track {
+  opacity: 0;
+}
+
+.loader-brand-wrap {
+  text-align: center;
+}
+
+.loader-brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 0.92;
+  color: var(--ink);
+}
+
+.loader-tagline {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+.loader-reflection {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 0.92;
+  color: var(--teal);
+  opacity: 0.22;
+  transform: scaleY(-1);
+  filter: blur(1.4px);
+  user-select: none;
+}
+
+.loader-line-track {
+  height: 3px;
+  width: 100%;
+  background: rgba(29, 53, 73, 0.12);
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+}
+
+.loader-line-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--terracotta));
+  transition: width 0.12s linear;
+}
+
+/* ==================== TOP BAR ==================== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.brand-btn {
+  border: 0;
+  background: transparent;
+  color: #fffaf0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  text-shadow: 0 2px 12px rgba(14, 24, 38, 0.45);
+  padding: 4px 0;
+}
+
+.tickets-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 250, 240, 0.45);
+  background: rgba(22, 42, 58, 0.42);
+  backdrop-filter: blur(8px);
+  color: #fffaf0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tickets-btn:hover {
+  background: rgba(22, 42, 58, 0.68);
+}
+
+.deck-switcher-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(22, 42, 58, 0.72);
+  backdrop-filter: blur(10px);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 250, 240, 0.18);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.deck-tab-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: #f7f1e3;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  line-height: 1.15;
+  transition: all 0.18s ease;
+}
+
+.deck-tab-pill strong {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.deck-tab-pill span {
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+.deck-tab-pill.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.deck-tab-pill.active span {
+  opacity: 0.9;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15, 29, 42, 0.22);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.btn-accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-secondary-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1.5px solid rgba(29, 53, 73, 0.28);
+  background: #fffaf0;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.btn-secondary-inline:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: #ffffff;
+}
+
+.text-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 6px 2px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text-link-btn.on-dark {
+  color: #fffaf0;
+  text-shadow: 0 2px 10px rgba(12, 22, 34, 0.55);
+}
+
+/* ==================== STAGE 1: HERO ==================== */
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 90px 32px 68px;
+  gap: 24px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 32, 46, 0.55) 0%,
+    rgba(16, 32, 46, 0.14) 38%,
+    transparent 68%
+  );
+}
+
+.hero-copy,
+.sailings-panel {
+  pointer-events: auto;
+}
+
+.hero-copy {
+  max-width: 480px;
+  color: #fffaf0;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(29, 53, 73, 0.58);
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  line-height: 0.98;
+  text-shadow: 0 4px 24px rgba(12, 24, 38, 0.45);
+}
+
+.hero-desc {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgba(255, 250, 240, 0.92);
+  text-shadow: 0 2px 10px rgba(12, 24, 38, 0.45);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.sailings-panel {
+  width: 280px;
+  color: #fffaf0;
+  background: rgba(16, 32, 46, 0.45);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 250, 240, 0.22);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.sailings-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 250, 240, 0.2);
+}
+
+.sailings-header span {
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+.sailings-header strong {
+  font-size: 1.05rem;
+}
+
+.sailings-header small {
+  font-size: 0.76rem;
+  opacity: 0.82;
+}
+
+.sailings-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.sailing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 250, 240, 0.14);
+  background: transparent;
+  color: rgba(255, 250, 240, 0.82);
+  padding: 9px 6px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.sailing-row:last-child {
+  border-bottom: 0;
+}
+
+.sailing-row:hover {
+  color: #ffffff;
+  background: rgba(255, 250, 240, 0.08);
+}
+
+.sailing-row.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sailing-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sailing-time {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+/* ==================== 3D BADGES ==================== */
+.deck-3d-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 5px 11px;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(15, 29, 42, 0.28);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.deck-3d-badge:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.deck-3d-badge.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.deck-3d-code {
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+}
+
+.deck-3d-free {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+.seat-3d-pill {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 29, 42, 0.25);
+}
+
+.seat-3d-pill.yours {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ==================== STAGE 2: CHOOSE A DECK ==================== */
+.decks-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 80px 32px 66px;
+}
+
+.decks-header-card {
+  pointer-events: auto;
+  color: #fffaf0;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 14px rgba(12, 22, 34, 0.55);
+}
+
+.decks-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+}
+
+.decks-sub {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.decks-strip-wrap {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 650px;
+}
+
+.class-cards-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.class-card {
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 11px 12px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 29, 42, 0.22);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.class-card:hover {
+  transform: translateY(-2px);
+}
+
+.class-card.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.class-card-code {
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.class-card-fare {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.class-card-left {
+  font-size: 0.76rem;
+  opacity: 0.78;
+}
+
+.decks-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ==================== STAGE 3: OPEN CUTAWAY & PLAN STRIP ==================== */
+.open-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 50px;
+  z-index: 20;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.deck-plan-strip {
+  pointer-events: auto;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid rgba(29, 53, 73, 0.15);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 240px 1fr 250px;
+  gap: 18px;
+  align-items: center;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.plan-class-badge {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 5px;
+  margin-top: 2px;
+}
+
+.plan-class-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+.plan-class-hint {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.plan-controls-row {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pax-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(29, 53, 73, 0.22);
+  border-radius: 6px;
+  background: #fffaf0;
+  padding: 4px 8px;
+  width: 170px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pax-stepper button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 4px;
+}
+
+.pax-stepper button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.plan-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.plan-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-dot.free {
+  background: #fffaf0;
+  border: 1.5px solid var(--ink);
+}
+
+.legend-dot.taken {
+  background: #d9d1c2;
+}
+
+.legend-dot.yours {
+  background: var(--accent);
+  border: 1.5px solid var(--ink);
+}
+
+.plan-grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 1px solid rgba(29, 53, 73, 0.12);
+  border-right: 1px solid rgba(29, 53, 73, 0.12);
+  padding: 0 16px;
+  max-height: 135px;
+  overflow-y: auto;
+}
+
+.plan-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.plan-row-label {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.plan-row-seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.plan-seat-btn {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.plan-seat-btn.free {
+  background: #fffaf0;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+
+.plan-seat-btn.free:hover {
+  background: #fdf2d4;
+  transform: translateY(-1px);
+}
+
+.plan-seat-btn.taken {
+  background: #ddd5c6;
+  color: #8c8577;
+  border: 1px solid transparent;
+  cursor: not-allowed;
+}
+
+.plan-seat-btn.yours {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--ink);
+  font-weight: 800;
+}
+
+.plan-cta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plan-fare-block {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plan-fare-amount {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.plan-fare-seats {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.plan-btn-pair {
+  display: flex;
+  gap: 8px;
+}
+
+.plan-btn-pair > button {
+  flex: 1;
+  padding-left: 10px;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+/* ==================== STAGE 4: INSIDE VIEW ==================== */
+.inside-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.inside-hud-pill {
+  pointer-events: auto;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 680px;
+  width: 100%;
+}
+
+.inside-hud-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inside-badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.inside-hud-info strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.inside-hud-info small {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.inside-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== STAGE 5: PASSENGER FORM ==================== */
+.form-overlay {
+  position: fixed;
+  top: 72px;
+  right: 28px;
+  bottom: 58px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.passenger-panel {
+  pointer-events: auto;
+  width: 410px;
+  max-width: calc(100vw - 32px);
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+}
+
+.passenger-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.manifest-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.passenger-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+}
+
+.passenger-sub {
+  margin: 4px 0 14px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.passenger-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.passenger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.passenger-card {
+  background: #fffaf0;
+  border: 1px solid rgba(29, 53, 73, 0.14);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.passenger-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.seat-pill-tag {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.seat-desc-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.passenger-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 82px;
+  gap: 10px;
+}
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-label input {
+  border: 1.5px solid rgba(29, 53, 73, 0.22);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.field-label input:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.field-label input.has-error {
+  border-color: var(--terracotta);
+}
+
+.field-error {
+  color: var(--terracotta);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.step-free-offer {
+  margin-top: 10px;
+  background: #eef6ef;
+  border: 1px solid #9cc2a4;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #1c4428;
+}
+
+.step-free-offer button {
+  margin-left: auto;
+  border: 0;
+  background: #2b7a78;
+  color: #ffffff;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fare-breakdown {
+  border-top: 1px dashed rgba(29, 53, 73, 0.24);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+
+.fare-line {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-muted);
+}
+
+.fare-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding-top: 6px;
+  border-top: 1px solid rgba(29, 53, 73, 0.14);
+}
+
+.sample-notice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* ==================== STAGE 6: PAPER BOARDING PASS ==================== */
+.ticket-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 20px 64px;
+  pointer-events: none;
+}
+
+.ticket-stage {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 960px;
+  width: 100%;
+}
+
+.boarding-pass-shell {
+  display: flex;
+  width: 100%;
+  filter: drop-shadow(0 24px 44px rgba(12, 24, 38, 0.4));
+}
+
+.boarding-pass-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  border-radius: 12px 0 0 12px;
+  overflow: hidden;
+}
+
+/* Transparent Window Frame revealing live 3D ocean & ferry behind it */
+.ticket-window-frame {
+  padding: 20px;
+  background: transparent;
+  box-shadow: inset 0 0 0 20px var(--paper);
+  display: flex;
+  min-height: 310px;
+}
+
+.ticket-window-hole {
+  flex: 1;
+  border-radius: 10px;
+  border: 2px solid rgba(29, 53, 73, 0.25);
+  box-shadow: inset 0 4px 16px rgba(12, 24, 38, 0.35);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+}
+
+.window-badge {
+  background: rgba(247, 241, 227, 0.9);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.ticket-body {
+  background: var(--paper);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
+}
+
+.ticket-brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.ticket-pnr {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.ticket-route-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(29, 53, 73, 0.14);
+}
+
+.ticket-leg {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 1.32rem;
+  font-weight: 700;
+}
+
+.leg-time {
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+}
+
+.ticket-meta-block p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: #314454;
+}
+
+.ticket-pax-block {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.ticket-pax-block span {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.ticket-footer-note {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+/* Perforated Stub */
+.ticket-stub {
+  width: 195px;
+  border: 0;
+  border-left: 2.5px dashed rgba(29, 53, 73, 0.28);
+  border-radius: 0 12px 12px 0;
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(29, 53, 73, 0.025),
+      rgba(29, 53, 73, 0.025) 4px,
+      transparent 4px,
+      transparent 8px
+    ),
+    var(--paper-alt);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  cursor: pointer;
+  transform-origin: top left;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.ticket-stub.torn {
+  transform: translate(18px, 16px) rotate(6deg);
+  opacity: 0.88;
+}
+
+.stub-class {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stub-seats {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stub-time {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.stub-time strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.stub-status {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.stub-tear-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.ticket-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ==================== BOTTOM TIMELINE ==================== */
+.timeline-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  padding: 10px 32px 12px;
+  pointer-events: none;
+}
+
+.timeline-track {
+  pointer-events: auto;
+  border-top: 1px solid rgba(255, 250, 240, 0.35);
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+
+.timeline-step {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 250, 240, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.74rem;
+  cursor: default;
+  padding: 0 4px;
+  position: relative;
+}
+
+.timeline-step:not(:disabled) {
+  cursor: pointer;
+}
+
+.timeline-tick {
+  width: 2px;
+  height: 7px;
+  background: rgba(255, 250, 240, 0.45);
+  margin-top: -10px;
+}
+
+.timeline-step.current {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.timeline-step.current .timeline-tick {
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.timeline-step.past {
+  color: rgba(255, 250, 240, 0.9);
+}
+
+/* ==================== SAVED TICKETS DRAWER ==================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 22, 34, 0.45);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tickets-drawer {
+  width: 340px;
+  max-width: 90vw;
+  height: 100%;
+  background: var(--paper);
+  padding: 20px;
+  box-shadow: -12px 0 36px rgba(12, 22, 34, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(29, 53, 73, 0.14);
+  padding-bottom: 12px;
+}
+
+.drawer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-title-wrap h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.icon-close-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.drawer-empty {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.drawer-ticket-card {
+  border: 1px solid rgba(29, 53, 73, 0.16);
+  background: #fffaf0;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+}
+
+.drawer-ticket-card:hover {
+  border-color: var(--teal);
+}
+
+.drawer-card-top,
+.drawer-card-bot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+.drawer-card-mid {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* ==================== COMPACT VIEWPORT / TABLET & PHONE ==================== */
+@media (max-height: 680px) {
+  .top-bar {
+    padding: 12px 20px;
+  }
+
+  .deck-plan-strip {
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .plan-grid-col {
+    max-height: 110px;
+  }
+
+  .passenger-panel {
+    padding: 14px 16px;
+  }
+
+  .ticket-window-frame {
+    min-height: 230px;
+    padding: 14px;
+    box-shadow: inset 0 0 0 14px var(--paper);
+  }
+
+  .ticket-body {
+    padding: 16px 20px;
+    gap: 8px;
+  }
+
+  .ticket-leg {
+    font-size: 1.12rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .top-bar {
+    padding: 12px 14px;
+  }
+
+  .hero-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 72px 16px 56px;
+    gap: 14px;
+  }
+
+  .sailings-panel {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .sailings-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+  }
+
+  .decks-overlay {
+    padding: 70px 14px 56px;
+  }
+
+  .class-cards-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .open-overlay {
+    padding: 0 10px;
+    bottom: 46px;
+  }
+
+  .deck-plan-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px 12px;
+    max-height: 44vh;
+    overflow-y: auto;
+  }
+
+  .plan-grid-col {
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid rgba(29, 53, 73, 0.12);
+    border-bottom: 1px solid rgba(29, 53, 73, 0.12);
+    padding: 8px 0;
+    max-height: none;
+  }
+
+  .plan-row {
+    grid-template-columns: 92px 1fr;
+  }
+
+  .inside-hud-pill {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .form-overlay {
+    left: 12px;
+    right: 12px;
+    top: 64px;
+    bottom: 52px;
+    justify-content: center;
+  }
+
+  .passenger-panel {
+    width: 100%;
+  }
+
+  .boarding-pass-shell {
+    flex-direction: column;
+  }
+
+  .boarding-pass-main {
+    grid-template-columns: 1fr;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .ticket-window-frame {
+    min-height: 160px;
+  }
+
+  .ticket-stub {
+    width: 100%;
+    border-left: 0;
+    border-top: 2px dashed rgba(29, 53, 73, 0.28);
+    border-radius: 0 0 12px 12px;
+    flex-direction: row;
+    padding: 12px 16px;
+  }
+
+  .timeline-footer {
+    padding: 8px 12px;
+  }
+}
+
+/* ==================== TOUR & HELM DRIVE HUD ==================== */
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tickets-btn.active {
+  background: #c9ec2b;
+  color: #162a3a;
+  border-color: #c9ec2b;
+}
+
+.tickets-btn.active:hover {
+  background: #d7f357;
+}
+
+.explore-hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 68px 24px 20px;
+}
+
+.explore-mode-bar {
+  align-self: center;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(22, 42, 58, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 250, 240, 0.22);
+  box-shadow: 0 12px 32px rgba(12, 22, 34, 0.34);
+}
+
+.explore-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #f7f1e3;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.explore-tab:hover {
+  background: rgba(255, 250, 240, 0.12);
+}
+
+.explore-tab.active {
+  background: #c9ec2b;
+  color: #162a3a;
+}
+
+.explore-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 250, 240, 0.22);
+  background: rgba(255, 250, 240, 0.08);
+  color: #fffaf0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.explore-close-btn:hover {
+  background: rgba(217, 93, 57, 0.82);
+}
+
+/* Guided Ship Tour Dock */
+.tour-dock {
+  align-self: center;
+  width: min(780px, 100%);
+  pointer-events: auto;
+  background: rgba(248, 244, 234, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(29, 53, 73, 0.14);
+  border-radius: 16px;
+  padding: 16px 20px;
+  color: #1d3549;
+  box-shadow: 0 18px 44px rgba(12, 24, 36, 0.28);
+}
+
+.tour-stop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.tour-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #2b7a78;
+  margin-bottom: 3px;
+}
+
+.tour-stop-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #162a3a;
+}
+
+.tour-stop-header p {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: rgba(29, 53, 73, 0.76);
+}
+
+.tour-transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tour-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(29, 53, 73, 0.18);
+  background: #fffaf0;
+  color: #1d3549;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.tour-icon-btn:hover {
+  background: #efe7d6;
+}
+
+.tour-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+}
+
+.tour-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tour-stop-pill {
+  border: 1px solid rgba(29, 53, 73, 0.14);
+  background: rgba(255, 250, 240, 0.82);
+  color: #1d3549;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tour-stop-pill:hover {
+  background: #ffffff;
+}
+
+.tour-stop-pill.active {
+  background: #1d3549;
+  color: #fffaf0;
+  border-color: #1d3549;
+}
+
+@media (max-width: 767px) {
+  .explore-hud-root {
+    padding: 60px 12px 12px;
+  }
+
+  .explore-mode-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 16px;
+  }
+
+  .tour-stop-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
